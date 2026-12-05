@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-group review · Fight Club</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/style.css?v=cast-review">
+  <script src="/fight-review.js" defer></script>
+</head>
+<body>
+<main class="fight-review">
+  <nav class="fight-review-nav"><a href="/film-project/fight-club">← Fight Club</a><a href="/?dataset=3&amp;sort=time_asc">Browse frames ↗</a></nav>
+  <header><h1>Cross-group review</h1><p>Check suggested matches for Jack and Tyler across different moments. Expand a group to review individual frames.</p></header>
+  <fieldset id="review-workspace" disabled>
+    <div class="shot-toolbar">
+      <label class="field"><span>Suggested character</span><select id="review-role"><option value="FCJ">Jack</option><option value="FCT">Tyler</option></select></label>
+      <label class="field"><span>Order</span><select id="review-order"><option value="time">Film time</option><option value="similarity">Lowest similarity first</option></select></label>
+      <button type="button" class="button secondary small" id="review-refresh">Refresh</button>
+    </div>
+    <p id="review-summary" role="status"></p>
+    <div class="tg-confirm-bar">
+      <label><input type="checkbox" id="review-all"> Select all on this page</label>
+      <span id="review-selected">0 boxes selected</span>
+      <label class="field"><span>Assign to</span><select id="review-target"><option value="FCJ">Jack</option><option value="FCT">Tyler</option></select></label>
+      <button type="button" class="button primary small" id="review-confirm" disabled>Confirm selected</button>
+      <button type="button" class="button secondary small" id="review-exclude" disabled>Exclude selected</button>
+      <button type="button" class="button secondary small" id="review-undo" disabled>Undo last batch</button>
+    </div>
+    <p id="review-status" role="status" hidden></p>
+    <p id="review-error" class="inline-error" role="alert" hidden></p>
+    <div class="tg-cards" id="review-cards"></div>
+    <div class="group-navigation">
+      <button class="button secondary small" id="review-prev">Previous</button>
+      <form class="page-jump" id="review-jump"><label for="review-page">Page</label><input id="review-page" inputmode="numeric" pattern="[0-9]+" value="1" required><span id="review-pages">/ 1</span><button class="button secondary small">Go</button></form>
+      <button class="button secondary small" id="review-next">Next</button>
+    </div>
+  </fieldset>
+</main>
+</body>
+</html>

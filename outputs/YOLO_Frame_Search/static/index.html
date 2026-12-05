@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17201e"><meta name="description" content="A local, searchable image database connected to YOLO.">
+  <title>Frame Index — Local YOLO Library</title>
+  <script src="/frame-sentences.js?v=1" defer></script><script src="/audio-evidence.js?v=1" defer></script><script src="/scene-correspondence.js?v=2" defer></script><script src="/script-scenes.js?v=2" defer></script>
+  <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=monochrome-2">
+  <script src="/frame-thumbnails.js?v=edge-backgrounds-7" defer></script><script src="/story-sculpture.js?v=monochrome-2" defer></script><script src="/line-field.js?v=monochrome-2" defer></script><script src="/identity-groups.js?v=not-person-1" defer></script><script src="/shot-review.js?v=1" defer></script><script src="/track-groups.js?v=1" defer></script><script src="/app.js?v=memento-narrative" defer></script>
+</head>
+<body class="frame-library">
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><rect x="8" y="8" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-4 4 4-4 4 4M4 15v6h16v-6"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8M20 3v5h-5"/></symbol>
+  </defs></svg>
+
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Frame Index home"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>frame<span class="brand-light">index</span><small>LOCAL VISION WORKSPACE</small></span></a>
+    <div class="workspace-label">LIBRARY</div>
+    <nav aria-label="Library views">
+      <div class="frame-nav-group">
+        <div class="frame-nav-row">
+          <button class="nav-item active" id="nav-all" aria-label="All frames"><svg><use href="#i-grid"/></svg><span>All frames</span><span class="nav-count" id="nav-total">—</span></button>
+          <button class="nav-disclosure" id="nav-status-toggle" aria-label="Review filters" aria-expanded="false" aria-controls="nav-review-filters"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <div class="frame-nav-children" id="nav-review-filters" hidden>
+          <button class="nav-item" id="nav-pending" aria-label="Needs review"><svg><use href="#i-clock"/></svg><span>Needs review</span><span class="nav-count" id="nav-pending-count">—</span></button>
+          <button class="nav-item" id="nav-reviewed" aria-label="Reviewed frames"><svg><use href="#i-check"/></svg><span>Reviewed</span><span class="nav-count" id="nav-reviewed-count">—</span></button>
+        </div>
+      </div>
+      <button class="nav-item" id="nav-jobs" aria-label="Detection jobs"><svg><use href="#i-box"/></svg><span>Detection jobs</span><span class="job-dot" id="job-dot" hidden></span></button>
+      <a class="nav-item" href="#script-scenes" id="nav-script"><svg><use href="#i-film"/></svg><span>Script scenes</span></a>
+      <a class="nav-item" href="/film-project/fight-club/character-review" id="nav-fight-review" hidden><svg><use href="#i-check"/></svg><span>Cross-group review</span></a>
+      <a class="nav-item" aria-label="Spatial study" href="/spatial-study"><svg><use href="#i-film"/></svg><span>Spatial study · Trial</span></a>
+      <a class="nav-item" id="nav-narrative" aria-label="Narrative space" href="/narrative-space"><svg><use href="#i-box"/></svg><span>Narrative space</span></a>
+      <a class="nav-item" href="/narrative-space/random-assembly"><svg><use href="#i-box"/></svg><span>Random Assembly</span></a>
+    </nav>
+    <div class="workspace-label collection-label">COLLECTION</div>
+    <label class="collection-select"><svg><use href="#i-film"/></svg><select id="dataset" aria-label="Collection"><option value="">All collections</option></select></label>
+    <a class="nav-item" id="film-project-link" hidden>Open film project ↗</a>
+    <div class="collection-note" id="collection-note">Time-coded research, ready to explore.</div>
+    <div class="sidebar-bottom">
+      <div class="model-card"><div class="model-icon"><svg><use href="#i-box"/></svg></div><div><strong id="model-name">YOLO26n</strong><span id="model-status"><i class="status-dot"></i>Checking local model</span></div></div>
+      <button class="sidebar-add" id="sidebar-add"><svg><use href="#i-plus"/></svg>Add an image</button>
+      <div class="local-foot"><svg><use href="#i-database"/></svg> SQLite database <span>ON THIS MAC</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> <strong>Visual research</strong></div><div class="private-label"><span class="status-dot"></span>Local & private</div></header>
+    <section class="page-content">
+      <div class="page-heading"><div><div class="eyebrow">Film frame library</div><h1>Frame<br>Index</h1></div><div class="heading-actions"><button class="button secondary" id="export-button"><svg><use href="#i-download"/></svg>Export results</button><button class="button primary" id="run-button"><svg><use href="#i-plus"/></svg>Run YOLO</button></div></div>
+      <div class="stats-grid" aria-label="Database summary">
+        <div class="stat"><span>Total frames<svg><use href="#i-film"/></svg></span><strong id="stat-frames">—</strong><small>Across your collections</small></div>
+        <div class="stat"><span>Detection boxes<svg><use href="#i-box"/></svg></span><strong id="stat-boxes">—</strong><small>In the current detection versions</small></div>
+        <button class="stat" id="stat-pending-link"><span>Needs review<svg><use href="#i-clock"/></svg></span><strong id="stat-pending">—</strong><small>Box assignments to check <b>↗</b></small></button>
+        <button class="stat" id="stat-reviewed-link"><span>Reviewed<svg><use href="#i-check"/></svg></span><strong id="stat-reviewed">—</strong><small>Review recorded for this version <b>↗</b></small></button>
+      </div>
+
+      <section class="search-panel" aria-label="Search and filters">
+        <div class="search-input-wrap"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search a character, object, timestamp or note…" autocomplete="off" aria-label="Search frames"><kbd>/</kbd></div>
+        <div class="filter-row">
+          <label class="field"><span>Location</span><select id="location"><option value="">All locations</option></select></label><label class="field"><span>Object class</span><select id="category"><option value="">All objects</option></select></label>
+          <label class="field"><span>Review status</span><select id="status"><option value="">Any status</option><option value="pending">Needs review</option><option value="reviewed">Reviewed</option></select></label>
+          <fieldset class="time-range"><legend>Time range</legend><input id="start" placeholder="From 04:30" aria-label="Start time in minutes and seconds"><span>—</span><input id="end" placeholder="To 22:00" aria-label="End time in minutes and seconds"></fieldset>
+          <label class="confidence-field"><span>Min. confidence <output id="confidence-value">Any</output></span><input id="confidence" type="range" min="0" max="0.95" step="0.05" value="0" aria-label="Minimum detection confidence"></label>
+        </div>
+        <div class="shot-scale-row">
+          <label class="confidence-field"><span>Shot scale <output id="shot-scale-value">All shots</output></span><input id="shot_scale" type="range" min="0" max="100" step="1" value="0" aria-label="Shot scale" aria-describedby="shot-scale-help"><span class="scale-endpoints"><span>All shots</span><span>Closer</span></span></label>
+          <p id="shot-scale-help">Move right for larger people in the frame. Estimated from person boxes, excluding black bars.</p>
+        </div>
+        <div class="character-row"><span class="filter-caption">CHARACTERS</span><div id="role-filters" class="role-filters" aria-label="Characters present in a frame"></div><button class="text-button reset-button" id="clear-filters" hidden>Clear filters</button></div>
+        <p class="filter-help">Select multiple characters to find shared frames. A question mark indicates an automatic identity proposal awaiting review.</p>
+      </section>
+      <div class="inline-error" id="search-error" role="alert" hidden></div>
+      <section class="identity-panel" id="script-scenes" aria-label="Screenplay scene search">
+        <div class="line-header"><div><div class="eyebrow">FROM SCREENPLAY TO SPACE</div><h2>Script scenes</h2><p>Search scene headings, locations and action descriptions.</p></div><button class="button secondary small" id="script-open" aria-expanded="false">Search script scenes</button></div>
+        <div id="script-body" hidden>
+          <p class="line-scope-help">Script scenes are paired with candidate film ranges and representative frames. Ranges follow film playback time; confirm or adjust them after inspecting the evidence.</p>
+          <form id="script-form" class="script-filters">
+            <label class="field script-query"><span>Scene search</span><input id="script-query" type="search" placeholder="Try fireplace, door, blizzard, stable…" autocomplete="off"></label>
+            <label class="field"><span>Location</span><select id="script-location"><option value="">All script locations</option><option value="snow">Snow (outdoors)</option><option value="lodge">Wooden cabin (indoors)</option><option value="stable">Stable</option><option value="coach">Stagecoach interior</option><option value="other">Other / unspecified</option></select></label>
+            <label class="field"><span>Setting</span><select id="script-setting"><option value="">Interior &amp; exterior</option><option value="interior">Interior</option><option value="exterior">Exterior</option><option value="both">Both in one scene</option><option value="unspecified">No location heading</option></select></label>
+            <button class="button primary" type="submit">Search scenes</button><button class="text-button" type="button" id="script-clear">Clear</button>
+          </form>
+          <p id="script-status" role="status"></p><div id="script-audio-status" class="script-audio-status" role="status"></div><div id="script-error" class="inline-error" role="alert" hidden></div>
+          <details id="frame-sentence-browser" class="frame-sentence-browser"><summary>Frame ↔ script sentence · Trial</summary><p id="frame-sentence-stats" role="status"></p><p class="frame-sentence-help">Specific sentence candidates for indexed frames. Dialogue is linked by speech timing; action and environment matches are visual candidates. Unmatched frames keep an empty result.</p><label class="field"><span>Sentence match type</span><select id="frame-sentence-kind"><option value="all">All linked frames</option><option value="dialogue">Spoken dialogue</option><option value="action">Action candidates</option><option value="environment">Environment candidates</option><option value="unmatched">No sentence match</option></select></label><div id="frame-sentence-error" class="inline-error" role="alert" hidden></div><div id="frame-sentence-results" class="frame-sentence-results"></div><div class="group-navigation"><button id="frame-sentence-prev" class="button secondary small">Previous frames</button><span id="frame-sentence-page"></span><button id="frame-sentence-next" class="button secondary small">Next frames</button></div></details><div id="script-results" class="script-results" aria-live="polite"></div>
+          <div class="group-navigation" id="script-pagination" hidden><button class="button secondary small" id="script-prev">Previous scenes</button><span id="script-page"></span><button class="button secondary small" id="script-next">Next scenes</button></div>
+        </div>
+      </section>
+      <section id="line-field" class="line-panel" aria-label="Character line field">
+        <div class="line-header"><div><h2>Line field <span class="live-label">LIVE</span></h2><p>Scattered location boxes, connected by one continuous curve per character.</p></div><div class="line-actions"><button class="button secondary small" id="line-shuffle">New layout</button><button class="button secondary small" id="line-svg" disabled>SVG</button><button class="button secondary small" id="line-png" disabled>PNG</button></div></div>
+        <div class="line-options"><label>Show <select id="line-view"><option value="sculpture" selected>3D story sculpture</option><option value="both">Characters &amp; locations</option><option value="locations">Locations only</option><option value="characters">Characters only</option></select></label><label>Order <select id="line-order"><option value="story">Story chronology</option><option value="film">Film playback order</option></select></label><label><input id="line-proposals" type="checkbox" checked>Include identity proposals</label><label><input id="line-frames" type="checkbox" checked>Character images</label><label id="line-frame-density-label">Images <select id="line-frame-density" aria-label="Number of frame thumbnails"><option value="64">64</option><option value="256" selected>256</option><option value="512">512</option><option value="all">All</option></select></label><label><input id="line-backgrounds" type="checkbox" checked>Scene backgrounds</label><label id="line-background-count-label">Backgrounds <select id="line-background-count" aria-label="Number of scene backgrounds"><option value="4">4</option><option value="8" selected>8</option><option value="16">16</option><option value="32">32</option><option value="all">All</option></select></label><label><input id="line-colour" type="checkbox" checked>Colours</label><label>Reveal through <input id="line-time" type="range" min="0" max="0" value="0" step="2" disabled aria-label="Reveal character lines through selected timeline"><span id="line-time-label">0:00</span></label><span id="line-3d-controls"><button class="button secondary small" id="line-play" aria-pressed="false">Play</button> <button class="button secondary small" id="line-reset-3d">Reset view</button></span><span id="line-narrative" role="status"></span><span id="line-scope" role="status">Loading line data…</span></div>
+        <p class="line-scope-help">Uses the search filters. Locations count frames containing any selected character; with no character selected, they cover all scoped frames. Each character has one line following the selected chronology, including returns to the same location. Use Reveal through to trace its progress. Box positions and sizes are artistic.</p>
+        <div id="line-preview" class="line-preview" aria-live="polite"></div><div id="line-frame-tooltip" class="frame-thumbnail-tooltip" hidden></div>
+        <section id="line-frame-browser" class="line-frame-browser" aria-label="Film frame thumbnails" hidden><div class="line-frame-picture"><img id="line-current-frame" alt="Current representative frame"><p id="line-current-caption"></p></div><div class="line-frame-details"><p id="line-frame-summary"></p><p id="line-frame-visible"></p><p id="line-current-context"></p><div class="line-frame-navigation"><button id="line-frame-prev" class="button secondary small">Previous group</button><form id="line-frame-jump"><label>Group <input id="line-frame-group" type="number" min="1" value="1" required aria-label="Representative frame group"></label><span id="line-frame-total"></span><button class="button secondary small" type="submit">Go</button></form><button id="line-frame-next" class="button secondary small">Next group</button></div><label>Original frames in this group <select id="line-frame-member" aria-label="Original frames in this group"></select></label><button id="line-frame-open" class="button secondary small">Open frame editor</button><small>Visually similar consecutive frames share an image. No source frames or annotations are deleted.</small></div></section><div id="line-legend" class="line-legend"></div>
+        <p class="line-footnote">A frame may show several places. Set individual character positions in the frame viewer to keep their curves accurate. Automatic place labels can be corrected. A frame may count toward several places; character curves use individual positions. Counts refer to sampled frames, not scene duration. Each role is counted once per sampled frame. Supporting cast groups several people. Unclassified locations are hidden; dashed sections bridge unknown time intervals. Box positions are artistic. Curve traversal follows the selected chronology; it does not measure emotion or camera distance.</p>
+      </section>
+      <div class="results-toolbar"><div><h2>Frame library <span id="result-count">—</span></h2><p id="result-description">Loading your local database…</p></div><div class="results-controls"><label class="overlay-switch"><input type="checkbox" id="show-boxes" checked><span>Show boxes</span></label><select id="sort" aria-label="Sort results"><option value="time_asc">Time: earliest first</option><option value="time_desc">Time: latest first</option><option value="confidence">Highest confidence</option><option value="newest">Recently added</option></select><div class="view-switch" aria-label="Display style"><button id="view-grid" class="selected" aria-label="Grid view" aria-pressed="true"><svg><use href="#i-grid"/></svg></button><button id="view-list" aria-label="List view" aria-pressed="false"><svg><use href="#i-list"/></svg></button></div></div></div>
+      <div id="results" class="frame-grid" aria-live="polite"><div class="loading-state">Connecting to your local library…</div></div>
+      <div class="pagination" id="pagination" hidden><span id="page-info"></span><div><button class="button secondary small" id="prev-page"><svg><use href="#i-left"/></svg>Previous</button><form id="page-jump-form" class="page-jump"><label for="page-input">Page</label><input id="page-input" type="text" inputmode="numeric" pattern="[0-9]+" value="1" required aria-label="Page number" aria-describedby="page-total"><span id="page-total">/ 1</span><button id="page-jump-button" class="button secondary small" type="submit">Go</button></form><button class="button secondary small" id="next-page">Next<svg><use href="#i-right"/></svg></button></div></div>
+      <details id="review-tools" class="review-tools"><summary><strong>Review tools</strong><span>Identity groups · Character tracks · Shot review</span><b aria-hidden="true">⌄</b></summary>
+      <section class="identity-panel" aria-label="Identity review groups">
+        <div class="line-header"><div><h2>Identity review groups</h2><p>Review similar unassigned people together, then confirm a character in one batch.</p></div><button class="button secondary small" id="groups-open" aria-expanded="false">Review groups</button></div>
+        <div id="groups-body" hidden>
+          <p class="line-scope-help">Whole-film review queue, independent of search filters. Similar appearance can mix characters: check every crop and deselect any mismatch. Nothing is assigned automatically.</p>
+          <div class="group-navigation"><button class="button secondary small" id="groups-prev">Previous group</button><span id="groups-summary" role="status"></span><button class="button secondary small" id="groups-next">Next group</button></div>
+          <form id="groups-form" class="group-confirm"><label class="field"><span>Assign selected crops to</span><select id="groups-role" required aria-label="Group character"><option value="">Choose a character…</option></select></label><button class="button primary" id="groups-assign" disabled>Confirm selected</button><button type="button" class="button secondary" id="groups-undo" disabled>Undo last batch</button></form>
+          <div class="group-reject-row"><button type="button" class="button secondary" id="groups-not-person" disabled>None of these are people</button><span id="groups-reject-help">Exclude every crop in this group as a false detection. Undo is available.</span></div>
+          <div id="groups-error" class="inline-error" role="alert" hidden></div>
+          <div class="group-selection"><label><input type="checkbox" id="groups-all">Select all crops in this group</label><span id="groups-selected">0 selected</span></div>
+          <div id="groups-crops" class="group-crops"></div>
+        </div>
+      </section>
+      <section class="identity-panel" id="track-groups" aria-label="Character track groups">
+        <div class="line-header"><div><div class="eyebrow">REVIEW A CHARACTER ACROSS SHOTS</div><h2>Character track groups <span class="shot-pilot-label">Trial</span></h2><p>Compare suggested tracks with your reviewed faces, remove mismatches, then confirm a page together.</p></div><button class="button secondary small" id="track-groups-open" aria-expanded="false">Review character groups</button></div>
+        <div id="track-groups-body" hidden>
+          <div class="tg-auto-panel"><strong>Automatic track labeling</strong><p id="tg-auto-scope">Suggested identities can be applied automatically. Automatic labels remain separate from human-reviewed examples.</p><div class="shot-toolbar"><button id="tg-auto-run" class="button primary small">Enable &amp; run automatic labeling</button><button id="tg-auto-pause" class="button secondary small">Pause future auto labeling</button><button id="tg-auto-view" class="button secondary small">Spot-check automatic tracks</button><button id="tg-auto-undo" class="button secondary small" disabled>Undo last automatic run</button></div><p id="tg-auto-status" role="status"></p><p id="tg-auto-policy"></p></div>
+          <p class="line-scope-help">Whole-film queue, independent of other filters. Strong matches use agreeing faces from multiple sampled frames. Similarity is not an accuracy percentage. Watch a clip if a track may mix people.</p>
+          <div class="shot-toolbar"><label class="field"><span>Match queue</span><select id="tg-tier"><option value="high">Strong face matches</option><option value="review">Needs inspection</option><option value="conflict">Identity conflicts</option><option value="unmatched">No reliable match</option></select></label><label class="field"><span>Suggested character</span><select id="tg-role" aria-label="Suggested group character"></select></label><button id="tg-refresh" class="button secondary small">Refresh groups</button><button id="tg-rebuild" class="button secondary small">Match using latest reviews</button></div>
+          <p id="tg-status" role="status"></p><p id="tg-summary"></p>
+          <div id="tg-references" class="tg-references"></div>
+          <div class="tg-confirm-bar"><label><input id="tg-all" type="checkbox">Select all on this page</label><span id="tg-selected">0 selected</span><button id="tg-confirm" class="button primary small" disabled>Confirm selected</button><button id="tg-undo" class="button secondary small" disabled>Undo last group confirmation</button></div>
+          <label class="tg-duplicate-option"><input id="tg-allow-duplicates" type="checkbox">Allow duplicate character boxes <span>Continue when another box has the same character. Other boxes are kept; reviewed identity conflicts stay protected.</span></label>
+          <p class="line-scope-help">Check each selected track. Confirmation protects existing human identities and exclusions. Undo restores the group together and preserves later edits. New confirmations can be used when you run matching again.</p>
+          <div id="tg-error" class="inline-error" role="alert" hidden></div><div id="tg-cards" class="tg-cards"></div>
+          <div class="group-navigation"><button id="tg-prev" class="button secondary small">Previous group page</button><form id="tg-jump" class="page-jump"><label for="tg-page">Page</label><input id="tg-page" inputmode="numeric" pattern="[0-9]+" value="1" required aria-label="Character group page"><span id="tg-pages"></span><button id="tg-go" class="button secondary small">Go</button></form><button id="tg-next" class="button secondary small">Next group page</button></div>
+        </div>
+      </section>
+      <section class="identity-panel" id="shot-review" aria-label="Shot and track review">
+        <div class="line-header"><div><div class="eyebrow">FEWER REPEATED DECISIONS</div><h2>Shot &amp; track review <span class="shot-pilot-label" id="shots-scope">Whole film</span></h2><p>Check a moving person once, then apply a character to the linked library boxes.</p></div><button class="button secondary small" id="shots-open" aria-expanded="false">Review shots</button></div>
+        <div id="shots-body" hidden>
+          <p class="line-scope-help">Independent of search filters. Tracks reset at detected cuts and may still mix people: watch the clip before confirming. Reviewed identities and excluded boxes are protected. No new library boxes are created.</p>
+          <div class="shot-toolbar"><label class="field"><span>Review queue</span><select id="shots-status"><option value="pending">Needs review</option><option value="reviewed">Reviewed tracks</option><option value="automatic">Automatically labeled</option><option value="all">All tracks</option></select></label><label class="check-line"><input id="shots-short" type="checkbox">Include very short tracks</label><button class="button secondary small" id="shots-refresh">Refresh</button></div>
+          <form id="shots-range" class="shot-toolbar"><label class="field"><span>From movie time</span><input id="shots-start" placeholder="00:00" aria-label="Track start time"></label><label class="field"><span>To movie time</span><input id="shots-end" placeholder="167:44" aria-label="Track end time"></label><button id="shots-range-go" class="button secondary small">Apply time range</button></form>
+          <p id="shots-progress" role="status"></p>
+          <p id="shots-summary" role="status"></p><div id="shots-error" class="inline-error" role="alert" hidden></div>
+          <div id="shots-cards" class="shot-cards"></div>
+          <div class="group-navigation"><button class="button secondary small" id="shots-prev">Previous tracks</button><form id="shots-jump" class="page-jump"><label for="shots-page-input">Page</label><input id="shots-page-input" type="text" inputmode="numeric" pattern="[0-9]+" value="1" required aria-label="Track review page"><span id="shots-page"></span><button id="shots-page-go" class="button secondary small">Go</button></form><button class="button secondary small" id="shots-next">Next tracks</button></div>
+        </div>
+      </section>
+      </details>
+      <footer class="page-footer"><span><span class="status-dot"></span>Changes are saved to your local database.</span><span>Observations are evidence, not an automatic reading of the story.</span><button class="text-button" id="stop-server">Stop local server</button></footer>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-title">
+    <header class="dialog-header"><div><div class="eyebrow" id="detail-collection"></div><h2 id="detail-title">Frame details</h2></div><div class="dialog-header-actions"><button class="icon-button" id="detail-prev" aria-label="Previous result"><svg><use href="#i-left"/></svg></button><button class="icon-button" id="detail-next" aria-label="Next result"><svg><use href="#i-right"/></svg></button><button class="icon-button" data-close="detail-dialog" aria-label="Close frame details"><svg><use href="#i-close"/></svg></button></div></header>
+    <div id="detail-content" class="detail-content"></div>
+  </dialog>
+
+  <dialog id="yolo-dialog" class="yolo-dialog" aria-labelledby="yolo-title">
+    <header class="dialog-header"><div><div class="eyebrow">CONNECTED TO YOUR LOCAL MODEL</div><h2 id="yolo-title">Run a new detection</h2></div><button class="icon-button" data-close="yolo-dialog" aria-label="Close YOLO dialog"><svg><use href="#i-close"/></svg></button></header>
+    <form id="yolo-form">
+      <div id="yolo-source" class="yolo-source"></div>
+      <label class="upload-zone" id="upload-zone"><svg><use href="#i-upload"/></svg><strong>Choose an image to add</strong><span>JPEG, PNG, WebP or BMP · up to 20 MB</span><input id="upload-file" type="file" accept="image/jpeg,image/png,image/webp,image/bmp"></label>
+      <div class="selected-file" id="selected-file" hidden></div>
+      <div class="settings-grid"><label class="field"><span>Model</span><select id="job-model"><option>YOLO26n · local CPU</option></select></label><label class="field"><span>Inference size</span><select id="job-size"><option value="640">640 px · faster</option><option value="960">960 px · balanced</option><option value="1280" selected>1280 px · more detail</option></select></label><label class="field"><span>Confidence threshold</span><input id="job-confidence" type="number" value="0.25" min="0.05" max="0.95" step="0.05" required></label></div>
+      <label class="check-line"><input type="checkbox" id="job-person" checked>Detect people only</label>
+      <label class="check-line"><input type="checkbox" id="job-crop" checked>Use the active picture area, excluding known black bars</label>
+      <label class="check-line" id="activate-option"><input type="checkbox" id="job-activate">Use the new version in search results</label>
+      <p class="version-note"><svg><use href="#i-database"/></svg>A new detection version is saved. Existing boxes and reviewed character records are kept. YOLO does not assign character identities.</p>
+      <div class="inline-error" id="job-error" role="alert" hidden></div><div id="job-progress" class="job-progress" aria-live="polite" hidden></div>
+      <footer class="dialog-footer"><button type="button" class="button secondary" data-close="yolo-dialog">Cancel</button><button type="submit" class="button primary" id="job-submit"><svg><use href="#i-play"/></svg>Run detection</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="jobs-dialog" class="jobs-dialog" aria-labelledby="jobs-title"><header class="dialog-header"><div><div class="eyebrow">LOCAL INFERENCE HISTORY</div><h2 id="jobs-title">Detection jobs</h2></div><button class="icon-button" data-close="jobs-dialog" aria-label="Close detection jobs"><svg><use href="#i-close"/></svg></button></header><div id="job-list" class="job-list"></div></dialog>
+  <dialog id="shot-dialog" class="shot-dialog" aria-labelledby="shot-dialog-title"><header class="dialog-header"><div><div class="eyebrow">FOLLOW THE HIGHLIGHTED BOX</div><h2 id="shot-dialog-title">Track preview</h2></div><button class="icon-button" data-close="shot-dialog" aria-label="Close track preview"><svg><use href="#i-close"/></svg></button></header><div class="shot-dialog-body"><div class="shot-video-wrap"><video id="shot-video" controls muted playsinline preload="metadata"></video><svg id="shot-video-overlay" viewBox="0 0 960 350" aria-hidden="true"><rect id="shot-video-box" fill="none" stroke="#d1f56e" stroke-width="4"/></svg></div><p id="shot-video-time"></p><p>The box follows this track only. Gaps mean the tracker lost the person. Track numbers are not character identities.</p><div class="shot-split-form"><label class="field"><span>Split at movie time (MM:SS.ss)</span><input id="shot-split-time" placeholder="96:12.50" aria-label="Split movie time"></label><button class="button secondary small" id="shot-use-time">Use playhead</button><button class="button primary small" id="shot-split">Split track</button><button class="button secondary small" id="shot-replay">Replay track</button></div><p id="shot-split-help">Split creates two review cards and leaves existing annotations unchanged.</p><div id="shot-dialog-error" class="inline-error" role="alert" hidden></div></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="script-dialog" class="script-dialog"><header class="dialog-header"><div><div class="eyebrow">SCREENPLAY SCENE</div><h2 id="script-detail-title"></h2></div><button class="icon-button" data-close="script-dialog" aria-label="Close script scene"><svg><use href="#i-close"/></svg></button></header><div class="script-detail-body" id="script-detail-body"></div></dialog>
+</body>
+</html>

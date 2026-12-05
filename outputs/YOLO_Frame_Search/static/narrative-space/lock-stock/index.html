@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock, Stock and Two Smoking Barrels · Narrative Space</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/narrative-space/style.css?v=lock-stock">
+<script src="/narrative-space/viewer.js?v=lock-stock" defer></script>
+</head>
+<body>
+<main>
+  <nav class="study-nav" aria-label="Film studies">
+    <a href="/?dataset=7&amp;sort=time_asc">← Frame Index</a>
+    <a href="/film-project/lock-stock">Film project</a>
+    <a href="/narrative-space/blade-runner-2049">Blade Runner 2049 ↗</a>
+    <a href="/narrative-space">The Hateful Eight ↗</a>
+    <a href="/narrative-space/fight-club">Fight Club ↗</a>
+    <a href="/narrative-space/pulp-fiction">Pulp Fiction ↗</a>
+    <a href="/narrative-space/chungking-express">Chungking Express ↗</a>
+    <a href="/narrative-space/birdman">Birdman ↗</a>
+   <a href="/narrative-space/grand-budapest-hotel">Grand Budapest Hotel ↗</a> <a href="/narrative-space/memento">Memento ↗</a></nav>
+  <header>
+    <h1>Narrative<br>Space</h1>
+    <div><p>Lock, Stock and Two Smoking Barrels</p><p>22 events · A shared wall and a broken bridge</p></div>
+  </header>
+  <div class="board">
+    <section class="axon" aria-labelledby="axon-title">
+      <div class="panel-heading">
+        <h2 id="axon-title">01 <span>Axonometric</span></h2>
+        <div class="tabs" role="group" aria-label="View mode">
+          <button id="plate-mode" aria-pressed="true">Render</button>
+          <button id="live-mode" aria-pressed="false">Interactive 3D</button>
+        </div>
+      </div>
+      <div class="stage dark-grid">
+        <img id="axon-image" src="/narrative-space/lock-stock/axon.webp" width="1720" height="1120" style="height:100%;object-fit:contain" alt="Axonometric model of two adjoining houses, crossing routes and a bridge above a gap">
+        <div id="live-stage" hidden>
+          <canvas id="scene" data-assets="/narrative-space/lock-stock/" tabindex="0" aria-label="Interactive narrative model. Arrow keys orbit, plus and minus zoom."></canvas>
+          <div id="markers" aria-label="Events on the model"></div>
+        </div>
+        <p id="view-status" role="status" hidden></p>
+      </div>
+      <div id="live-controls" class="controls" hidden>
+        <label>Finish <select id="finish"><option value="plaster">White plaster</option><option value="graphite">Graphite</option></select></label>
+        <label class="check"><input id="show-node-frames" type="checkbox" checked> Film frame callouts</label>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+      <div class="caption"><span id="axon-caption">Whole-film model</span><a href="/narrative-space/lock-stock/axon.webp">Open render ↗</a></div>
+    </section>
+    <div class="drawings">
+      <figure>
+        <figcaption class="panel-heading"><h2>02 <span>Plan</span></h2><div class="tabs"><button id="plan-mode">Explore</button><a href="/narrative-space/lock-stock/plan.webp" aria-label="Open full-size plan">Open ↗</a></div></figcaption>
+        <div class="light-grid"><img src="/narrative-space/lock-stock/plan.webp" width="1550" height="1100" alt="Floor plan of the twenty-two numbered narrative events"></div>
+      </figure>
+      <figure>
+        <figcaption class="panel-heading"><h2>03 <span>Party Wall</span></h2><a href="/narrative-space/lock-stock/party-wall.webp" aria-label="Open full-size Party Wall render">Open ↗</a></figcaption>
+        <div class="dark-grid"><img src="/narrative-space/lock-stock/party-wall.webp" width="1320" height="925" alt="A horizontal slit and a later opening in the wall shared by two houses"></div>
+      </figure>
+      <figure>
+        <figcaption class="panel-heading"><h2>04 <span>Bridge</span></h2><a href="/narrative-space/lock-stock/bridge.webp" aria-label="Open full-size Bridge render">Open ↗</a></figcaption>
+        <div class="dark-grid"><img src="/narrative-space/lock-stock/bridge.webp" width="1320" height="925" alt="A cantilever and a gap mark the film’s final moment at the bridge"></div>
+      </figure>
+    </div>
+  </div>
+  <section class="events" aria-labelledby="events-heading">
+    <div class="event-index">
+      <div class="panel-heading">
+        <h2 id="events-heading">Event index</h2>
+        <label>Order <select id="order"><option value="film">Film playback</option><option value="story">Story chronology</option></select></label>
+      </div>
+      <div id="event-list"></div>
+    </div>
+    <article id="event-evidence">
+      <p class="eyebrow" id="event-meta" aria-live="polite"></p>
+      <h3 id="event-name"></h3>
+      <p id="event-reason"></p>
+      <div id="node-frames" aria-label="Film frames for this event"></div>
+      <button type="button" id="node-focus" disabled>Focus in 3D</button>
+    </article>
+  </section>
+</main>
+</body>
+</html>

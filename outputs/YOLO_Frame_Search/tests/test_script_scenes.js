@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const ctx={escapeHTML:value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../static/script-scenes.js'),'utf8'),ctx);
+assert.equal(vm.runInContext("scriptHighlight('<img src=x> fire FIRE', ['fire'])",ctx),'&lt;img src=x&gt; <mark>fire</mark> <mark>FIRE</mark>');
+assert.equal(vm.runInContext("scriptHighlight('a 100% door', ['%', 'door'])",ctx),'a 100<mark>%</mark> <mark>door</mark>');
+assert.equal(vm.runInContext("scriptHighlight('wooden door', ['wooden', 'wood'])",ctx),'<mark>wooden</mark> door');
+assert.equal(vm.runInContext("scriptPages({page_start:53,page_end:54})",ctx),'PDF pp. 53–54');
+console.log('Scene search highlighting and page references passed.');

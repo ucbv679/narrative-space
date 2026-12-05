@@ -1,0 +1,6 @@
+__pycache__/
+data/thumbnails/
+data/yolo_config/
+data/matplotlib/
+data/*.sqlite3-wal
+data/*.sqlite3-shm

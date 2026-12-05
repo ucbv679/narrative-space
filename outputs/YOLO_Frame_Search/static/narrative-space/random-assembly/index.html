@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Random Assembly · Frame Index</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/narrative-space/style.css">
+  <link rel="stylesheet" href="/narrative-space/random-assembly/assembly.css?v=assembly-panel">
+  <script type="module" src="/narrative-space/random-assembly/app.js?v=assembly-panel"></script>
+</head>
+<body data-standalone-assembly>
+<main>
+  <nav class="study-nav" aria-label="Workspace">
+    <a href="/">← Frame Index</a>
+    <a href="/narrative-space">Narrative Space</a>
+  </nav>
+  <header>
+    <h1>Random<br>Assembly</h1>
+    <div><p>Nine films</p><p>Original-scale event modules</p></div>
+  </header>
+  <div class="assembly-board">
+    <section class="axon" aria-labelledby="model-heading">
+      <div class="panel-heading">
+        <h2 id="model-heading">Assembly model</h2>
+        <div class="assembly-view-controls">
+          <div class="tabs" role="group" aria-label="Model display">
+            <button type="button" id="model-view" aria-pressed="true">Model</button>
+            <button type="button" id="node-view" aria-pressed="false">Node View</button>
+          </div>
+          <div class="tabs" role="group" aria-label="Camera">
+            <button type="button" id="plan">Plan</button>
+            <button type="button" id="reset" data-reset-view>Reset view</button>
+          </div>
+        </div>
+      </div>
+      <div class="assembly-stage dark-grid">
+        <canvas id="assembly-canvas" tabindex="0" aria-label="Assembly model. Drag or use the arrow keys to orbit. Scroll or use plus and minus to zoom."></canvas>
+        <div id="assembly-markers" aria-label="Nodes on the model" hidden>
+          <span id="assembly-marker-leader" aria-hidden="true" hidden></span>
+        </div>
+      </div>
+      <p id="assembly-status" class="caption assembly-status" role="status" aria-live="polite">Loading the module library…</p>
+    </section>
+    <aside class="assembly-tools" aria-label="Assembly controls">
+      <form id="assembly-form">
+        <button id="generate" type="submit" disabled>Random Assembly</button>
+        <label for="module-count">Nodes <output id="count-value" for="module-count">24</output></label>
+        <input type="range" id="module-count" min="1" max="169" value="24" disabled>
+        <label class="inline-check"><input type="checkbox" id="lock-core" disabled> Lock core</label>
+        <select id="core" aria-label="Core event" disabled></select>
+        <label for="seed">Seed</label>
+        <div class="seed-row">
+          <input id="seed" type="number" inputmode="numeric" min="0" max="4294967295" step="1" required disabled>
+          <button id="load-seed" type="button" disabled>Load</button>
+          <button id="copy-link" type="button" disabled>Copy link</button>
+        </div>
+      </form>
+      <section class="assembly-evidence" aria-labelledby="evidence-heading">
+        <h2 id="evidence-heading">Source frame</h2>
+        <select id="inspect-node" aria-label="Inspect an event in the assembly" disabled></select>
+        <p id="event-title"></p>
+        <a id="source-link" target="_blank" rel="noopener" hidden><img id="source-frame" alt=""></a>
+      </section>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

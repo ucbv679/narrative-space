@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabin landmarks · Frame Index</title>
+<link rel="stylesheet" href="/style.css?v=monochrome-2">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--field);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1340px;margin:auto;padding:24px}a{color:var(--ink)}h1{font-size:clamp(30px,5vw,50px);margin:12px 0 0;letter-spacing:-.04em}h2{margin:0 0 6px;font-size:21px}.intro,.muted{color:var(--ink-secondary)}.layout{display:grid;grid-template-columns:minmax(460px,.9fr) 1fr;gap:18px}.panel{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:20px;min-width:0}.zone{margin-top:14px;padding:12px;background:var(--field);border-radius:0}.zone h3{font-size:14px;margin:0 0 9px}.wall{display:flex;gap:7px;justify-content:space-between;border-top:3px solid var(--line-strong);padding-top:10px}.floor{display:flex;gap:7px;justify-content:space-between;margin:10px 0 0;align-items:center}.aisle{font-size:12px;color:var(--ink-secondary);text-align:center}.floor.fixtures{display:grid;grid-template-columns:1fr 1fr 1fr;justify-items:start}.zone.unplaced{background:var(--field);border:1px dashed var(--line)}.landmark,.frame-tab{font:inherit;background:var(--surface);color:inherit;border:1px solid var(--line);border-radius:0;padding:8px 10px;cursor:pointer;text-align:left}.landmark strong{color:var(--ink);margin-right:4px}.landmark[aria-pressed=true],.frame-tab[aria-pressed=true]{background:var(--raised);color:var(--ink);border-color:var(--line-strong)}.landmark[aria-pressed=true] strong{color:var(--ink)}button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}.status{font-size:12px;color:var(--ink)}.frame{position:relative;margin:12px 0;background:var(--surface);border-radius:0;overflow:hidden;aspect-ratio:2.747}.frame img{width:100%;height:100%;display:block}.box{position:absolute;border:2px solid var(--line);box-shadow:0 0 0 1px #1b1b1b;pointer-events:none}.frame-tabs{display:flex;flex-wrap:wrap;gap:6px}.frame-tab{padding:5px 9px}.caption{min-height:3em}.foot{margin-top:16px;font-size:13px}.toplink{margin-right:16px}@media(max-width:940px){.layout{grid-template-columns:1fr}}@media(max-width:530px){main{padding:12px}.panel{padding:12px}.landmark{font-size:12px;padding:6px}.floor{flex-wrap:wrap}}
+</style>
+<script src="/cabin-anchors.js" defer></script>
+<body class="study-page landmarks-page">
+<main>
+<nav><a class="toplink" href="/">Frame Index</a><a href="/spatial-study">Spatial study</a><a href="/narrative-space">Narrative space</a></nav>
+<h1>Cabin<br>landmarks</h1>
+<p class="intro">A schematic from The Hateful Eight. Select a landmark to inspect the film frames behind its placement.</p>
+<div class="layout">
+<section class="panel" aria-labelledby="plan-title">
+<h2 id="plan-title">Relative layout</h2>
+<div class="muted">Arbitrary spacing. Left and right follow the entrance-facing view at 55:00.</div>
+<div class="zone">
+<h3>Entrance wall</h3>
+<div class="wall">
+<button class="landmark" data-anchor="left-window"><strong>01</strong> Left window</button>
+<button class="landmark" data-anchor="door"><strong>02</strong> Entrance</button>
+<button class="landmark" data-anchor="right-window"><strong>03</strong> Right window</button>
+</div>
+<div class="floor fixtures">
+<button class="landmark" data-anchor="counter"><strong>04</strong> Counter</button>
+<button class="landmark" data-anchor="post"><strong>05</strong> Rope post</button>
+</div>
+<div class="floor">
+<button class="landmark" data-anchor="round-table"><strong>06</strong> Round table</button>
+<span class="aisle">Open aisle<br>toward entrance</span>
+<button class="landmark" data-anchor="square-table"><strong>07</strong> Rectangular table</button>
+</div>
+</div>
+<div class="zone unplaced">
+<h3>Hearth and piano area</h3>
+<div class="floor">
+<button class="landmark" data-anchor="piano"><strong>08</strong> Piano</button>
+<button class="landmark" data-anchor="fireplace"><strong>09</strong> Fireplace</button>
+</div>
+<p class="foot">Both appear in the wide view at 41:30. Their orientation relative to the entrance wall needs another view.</p>
+</div>
+</section>
+<section class="panel" aria-labelledby="anchor-title">
+<div id="anchor-status" class="status"></div>
+<h2 id="anchor-title">Entrance</h2>
+<p id="relation"></p>
+<div id="frame-tabs" class="frame-tabs" aria-label="Evidence frames"></div>
+<div class="frame"><img id="evidence-image" alt=""><div class="box" id="marker" hidden></div></div>
+<p class="caption" id="caption"></p>
+<a id="source" target="_blank" rel="noopener">Open original frame</a>
+</section>
+</div>
+</main>
+</body>
+</html>

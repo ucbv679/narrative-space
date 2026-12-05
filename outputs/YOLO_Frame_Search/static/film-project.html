@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film project · Frame Index</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/narrative-space/style.css">
+<script src="/film-project.js?v=scene-evidence" defer></script>
+</head>
+<body>
+<main class="project">
+  <nav><a href="/">← Frame Index</a><span>Film project</span></nav>
+  <header><h1 id="project-title">Film project</h1><div><p id="film-time"></p></div></header>
+  <p class="project-actions"><a id="film-frames">Browse frames ↗</a> <a href="screenplay.pdf" id="film-script">Open screenplay ↗</a> <a id="film-narrative" hidden>Narrative space ↗</a> <a id="film-review" href="/film-project/fight-club/character-review" hidden>Cross-group review ↗</a></p>
+  <p id="project-status" role="status"></p>
+  <section class="film-project-panel" id="audio-panel" aria-labelledby="audio-title">
+    <h2 id="audio-title">Original soundtrack</h2>
+    <p id="audio-language">Film time</p>
+    <audio id="film-audio" controls preload="metadata" aria-label="Original soundtrack"></audio>
+  </section>
+  <section class="film-project-panel" aria-labelledby="anchor-title">
+    <h2 id="anchor-title">Screenplay identity clues</h2>
+    <p id="script-clue-note">Matched dialogue narrows the character candidates for a scene. A spoken line can come from someone outside the frame.</p>
+    <p id="script-stats"></p>
+    <div id="identity-clues"></div>
+    <details class="screenplay-index" id="screenplay-index"><summary>Screenplay scene index</summary>
+      <p id="scene-filter-wrap" hidden><label>Find a scene <input type="search" id="scene-filter" placeholder="Location or speaker" autocomplete="off"></label></p>
+      <p id="scene-filter-empty" hidden>No matching scenes.</p>
+      <ol id="film-scenes"></ol>
+    </details>
+  </section>
+</main>
+</body>
+</html>

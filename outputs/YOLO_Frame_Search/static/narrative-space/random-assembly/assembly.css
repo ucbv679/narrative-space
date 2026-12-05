@@ -1,0 +1,43 @@
+.assembly-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:12px;align-items:start}
+.assembly-stage{position:relative;height:clamp(370px,calc(100svh - 380px),670px);overflow:hidden}
+#assembly-canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab}
+#assembly-canvas:active{cursor:grabbing}
+.assembly-status{margin:0;min-height:2.7em}
+.assembly-tools{border:1px solid var(--line);min-width:0;font:12px/1.4 ui-monospace,monospace}
+.assembly-tools form,.assembly-evidence{display:grid;gap:10px;padding:14px;min-width:0}
+.assembly-tools select,.assembly-tools input{min-width:0;max-width:100%}
+.assembly-tools select{width:100%}
+.assembly-tools label:has(output){display:flex;justify-content:space-between}
+.assembly-tools input[type=range]{width:100%;margin:0}
+.inline-check{display:flex;align-items:center;gap:5px}
+#generate{background:#ededeb;color:#151515;font-weight:bold;padding:9px;width:100%}
+#generate:hover{background:#cfcfce}
+.assembly-tools :disabled{opacity:.55;cursor:default}
+.seed-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+.seed-row input{padding:5px 4px;color:inherit;background:#202020;border:1px solid var(--line);font:inherit}
+.assembly-evidence{border-top:1px solid var(--line)}
+.assembly-evidence h2{text-transform:uppercase;letter-spacing:.045em}
+.assembly-evidence p{margin:0;min-height:1.5em;color:var(--muted)}
+#source-frame{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:contain;background:#181818}
+@media(max-width:780px){.assembly-board{grid-template-columns:minmax(0,1fr)}.assembly-stage{height:clamp(300px,70vw,480px)}}
+
+.assembly-view-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 12px}
+#assembly-markers{position:absolute;inset:0;pointer-events:none}
+#assembly-markers button{position:absolute;z-index:1;width:51px;height:20px;box-sizing:border-box;padding:0;
+  pointer-events:auto;transform:translate(-50%,-50%);background:#181818;color:#f5f5f5;border:1px solid #a7a7a7;
+  white-space:nowrap;font:10px ui-monospace,monospace;text-align:center}
+#assembly-markers button[data-core="true"]{border-color:#fff;border-width:2px}
+#assembly-markers button[aria-pressed="true"],#assembly-markers button:hover,#assembly-markers button:focus-visible{
+  z-index:3;background:#ededeb;color:#151515;border-color:#fff}
+#assembly-marker-leader{position:absolute;z-index:2;height:1px;background:#f4f4f4;transform-origin:left center}
+@media(max-width:480px){
+  .assembly-board .panel-heading{flex-wrap:wrap;gap:7px}
+  .assembly-view-controls{justify-content:flex-start}
+  #assembly-markers button{width:43px;height:18px;font-size:9px}
+}
+
+#assembly-markers[data-dense="true"] button{width:45px;height:17px;font-size:9px}
+@media(max-width:480px){
+  #assembly-markers[data-dense="true"] button{width:38px;height:14px;font-size:8px}
+  .assembly-stage:has(#assembly-markers[data-dense="true"]:not([hidden])){height:410px}
+}

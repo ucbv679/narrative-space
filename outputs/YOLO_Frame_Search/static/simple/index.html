@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search film frames and explore architectural studies.">
+  <title>Narrative Space</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/narrative-space/style.css">
+  <link rel="stylesheet" href="/simple/style.css?v=film-covers">
+  <script src="/simple/explore.js?v=character-cooccurrence" defer></script>
+</head>
+<body class="simple">
+<div id="landing-media" class="landing-media" aria-hidden="true" hidden>
+  <video id="landing-video" data-source="/simple/assembly-background.mp4" poster="/simple/landing-poster.webp" muted loop playsinline preload="none"></video>
+</div>
+<main class="shell">
+  <nav class="site-nav" aria-label="Main">
+    <a class="wordmark" href="/simple">Narrative Space</a>
+    <div class="main-links">
+      <a id="nav-search" href="/simple?browse=all" aria-current="page">Search</a>
+      <a id="nav-architecture" href="/simple?view=architecture">Spatial Studies</a>
+    </div>
+  </nav>
+  <section id="search-panel" aria-labelledby="search-title">
+    <header class="page-head search-head">
+      <h1 id="search-title">Search <br>film frames</h1>
+      <div class="search-filters" role="group" aria-label="Filter film frames">
+        <label for="dataset">Film <select id="dataset"><option value="">All films</option></select></label>
+        <label for="location-filter">Location <select id="location-filter"><option value="">All locations</option></select></label>
+        <div class="character-field">
+          <span id="character-label">Characters</span>
+          <details id="character-filter">
+            <summary aria-labelledby="character-label character-selection"><span id="character-selection">All characters</span></summary>
+            <div class="character-options">
+              <button id="clear-characters" type="button" disabled>Clear selection</button>
+              <div id="character-options"></div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+    <div class="results-bar" id="results-bar" hidden>
+      <p id="results-status" role="status" aria-live="polite">Loading film frames…</p>
+      <button type="button" id="clear-search" hidden>Clear search</button>
+    </div>
+    <div class="frame-grid" id="search-results" aria-busy="false" hidden></div>
+    <div class="frame-feed-footer">
+      <p id="feed-status" role="status" hidden></p>
+      <button type="button" id="retry-frames" hidden>Retry loading frames</button>
+      <div id="frame-feed-end" aria-hidden="true"></div>
+    </div>
+  </section>
+  <button type="button" id="background-playback" class="background-playback" aria-label="Pause background video" title="Pause background video" hidden>
+    <span aria-hidden="true">Ⅱ</span>
+  </button>
+  <section id="architecture-panel" aria-labelledby="architecture-title" hidden>
+    <header class="page-head architecture-head">
+      <h1 id="architecture-title">Spatial Studies</h1>
+      <div class="film-rail-controls">
+        <button id="films-previous" type="button" aria-label="Scroll posters left" aria-controls="film-rail">←</button>
+        <button id="films-next" type="button" aria-label="Scroll posters right" aria-controls="film-rail">→</button>
+      </div>
+    </header>
+    <ul id="film-rail" class="film-rail" aria-label="Choose a film or study"></ul>
+  </section>
+  <section id="model-panel" aria-labelledby="selected-film-title" hidden>
+    <header class="selected-film-head">
+      <h2 id="selected-film-title" tabindex="-1"></h2>
+      <button id="back-to-posters" type="button">Choose a film ↑</button>
+    </header>
+    <div id="assembly-modes" class="tabs assembly-modes" role="group" aria-label="Nine-Film Assembly" hidden>
+      <button id="random-assembly-mode" type="button" aria-pressed="true">Random Assembly</button>
+      <button id="saved-assembly-mode" type="button" aria-pressed="false">Saved model</button>
+    </div>
+    <section id="inline-assembly" aria-label="Random Assembly generator" hidden>
+      <p id="assembly-load-status" role="status">Loading Random Assembly…</p>
+      <div id="inline-assembly-board"></div>
+    </section>
+    <section id="saved-architecture" class="model-viewer axon" aria-label="Architecture viewer">
+      <div class="model-toolbar">
+        <div class="tabs" role="group" aria-label="View">
+          <button id="plate-mode" type="button" aria-pressed="true">Render</button>
+          <button id="model-plan" type="button" aria-pressed="false">Plan</button>
+          <button id="live-mode" type="button" aria-pressed="false">Interactive 3D</button>
+        </div>
+        <div id="live-controls" class="tabs" role="group" aria-label="3D controls" hidden>
+          <label class="film-callout-control"><input id="show-node-frames" type="checkbox" checked> Film frame callouts</label>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="reset">Reset view</button>
+        </div>
+      </div>
+      <div class="model-stage stage">
+        <img id="axon-image" alt="">
+        <div id="live-stage" hidden>
+          <canvas id="scene" tabindex="0" aria-label="Architectural model. Drag or use the arrow keys to orbit. Scroll or use plus and minus to zoom."></canvas>
+          <div id="markers" aria-label="Architecture nodes"></div>
+        </div>
+        <p id="view-status" role="status" hidden></p>
+      </div>
+      <div class="model-footer">
+        <p id="axon-caption">Axonometric view</p>
+        <a id="open-drawing" target="_blank" rel="noopener">Open image</a>
+      </div>
+    </section>
+    <section class="event-browser" id="model-events" aria-labelledby="event-browser-title" hidden>
+      <div>
+        <h2 id="event-browser-title">Events</h2>
+        <div id="event-list"></div>
+      </div>
+      <article id="event-evidence">
+        <p id="event-meta" class="eyebrow" aria-live="polite"></p>
+        <h3 id="event-name"></h3>
+        <div id="node-frames" aria-label="Related film frames"></div>
+      </article>
+    </section>
+  </section>
+</main>
+<dialog id="frame-viewer" aria-labelledby="frame-title">
+  <div class="frame-viewer-head">
+    <div><h2 id="frame-title"></h2><p id="frame-context"></p></div>
+    <form method="dialog"><button aria-label="Close frame" class="close-viewer">×</button></form>
+  </div>
+  <img id="frame-preview" alt="">
+  <p id="frame-error" role="status" hidden>Unable to load this frame.</p>
+  <div class="frame-viewer-foot">
+    <a id="open-original" target="_blank" rel="noopener">Open original</a>
+    <div><button type="button" id="previous-frame">Previous</button><button type="button" id="next-frame">Next</button></div>
+  </div>
+</dialog>
+</body>
+</html>

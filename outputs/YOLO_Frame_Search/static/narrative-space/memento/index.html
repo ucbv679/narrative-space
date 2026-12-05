@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memento · Narrative Space</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/narrative-space/style.css?v=memento">
+<script src="/narrative-space/viewer.js?v=memento" defer></script>
+</head>
+<body>
+<main>
+  <nav class="study-nav" aria-label="Film studies">
+    <a href="/?dataset=9&amp;sort=time_asc">← Frame Index</a>
+    <a href="/film-project/memento">Film project</a>
+    <a href="/narrative-space/blade-runner-2049">Blade Runner 2049 ↗</a>
+    <a href="/narrative-space">The Hateful Eight ↗</a>
+    <a href="/narrative-space/fight-club">Fight Club ↗</a>
+    <a href="/narrative-space/pulp-fiction">Pulp Fiction ↗</a>
+    <a href="/narrative-space/chungking-express">Chungking Express ↗</a>
+    <a href="/narrative-space/birdman">Birdman ↗</a>
+    <a href="/narrative-space/lock-stock">Lock, Stock ↗</a>
+    <a href="/narrative-space/grand-budapest-hotel">Grand Budapest Hotel ↗</a>
+  </nav>
+  <header>
+    <h1>Narrative<br>Space</h1>
+    <div><p>Memento</p><p>20 events · <a href="#timelines">Two timelines ↓</a></p></div>
+  </header>
+  <div class="board">
+    <section class="axon" aria-labelledby="axon-title">
+      <div class="panel-heading">
+        <h2 id="axon-title">01 <span>Axonometric</span></h2>
+        <div class="tabs" role="group" aria-label="View mode">
+          <button id="plate-mode" aria-pressed="true">Render</button>
+          <button id="live-mode" aria-pressed="false">Interactive 3D</button>
+        </div>
+      </div>
+      <div class="stage dark-grid">
+        <img id="axon-image" src="/narrative-space/memento/axon.webp" width="1600" height="1080" style="height:100%;object-fit:contain" alt="Monochrome axonometric view of the two paths, their shared platform and a sunken remembrance gallery">
+        <div id="live-stage" hidden>
+          <canvas id="scene" data-assets="/narrative-space/memento/" tabindex="0" aria-label="Interactive narrative model. Arrow keys orbit, plus and minus zoom."></canvas>
+          <div id="markers" aria-label="Events on the model"></div>
+        </div>
+        <p id="view-status" role="status" hidden></p>
+      </div>
+      <div id="live-controls" class="controls" hidden>
+        <label>Finish <select id="finish"><option value="plaster">White plaster</option><option value="graphite">Graphite</option></select></label>
+        <label class="check"><input id="show-node-frames" type="checkbox" checked> Film frame callouts</label>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="reset">Reset view</button>
+      </div>
+      <div class="caption"><span id="axon-caption">Whole-film model</span><a href="/narrative-space/memento/axon.webp">Open render ↗</a></div>
+    </section>
+    <div class="drawings">
+      <figure>
+        <figcaption class="panel-heading"><h2>02 <span>Plan</span></h2><div class="tabs"><button id="plan-mode">Explore</button><a href="/narrative-space/memento/plan.webp" aria-label="Open full-size plan">Open ↗</a></div></figcaption>
+        <div class="light-grid"><img src="/narrative-space/memento/plan.webp" width="1580" height="990" alt="Plan of the two narrative routes and the separate recollection branch"></div>
+      </figure>
+      <figure>
+        <figcaption class="panel-heading"><h2>03 <span>Convergence</span></h2><a href="/narrative-space/memento/development.webp" aria-label="Open full-size Convergence render">Open ↗</a></figcaption>
+        <div class="dark-grid"><img src="/narrative-space/memento/development.webp" width="1280" height="960" alt="The two routes meet at a platform with a vertical light slot"></div>
+      </figure>
+    </div>
+  </div>
+  <section class="events" aria-labelledby="events-heading">
+    <div class="event-index">
+      <div class="panel-heading">
+        <h2 id="events-heading">Event index</h2>
+        <label>Order <select id="order"><option value="film">Film playback</option><option value="story">Story chronology</option></select></label>
+      </div>
+      <div id="event-list"></div>
+    </div>
+    <article id="event-evidence">
+      <p class="eyebrow" id="event-meta" aria-live="polite"></p>
+      <h3 id="event-name"></h3>
+      <p id="event-reason"></p>
+      <div id="node-frames" aria-label="Film frames for this event"></div>
+      <button type="button" id="node-focus" disabled>Focus in 3D</button>
+    </article>
+  </section>
+  <figure id="timelines" class="timeline-study" style="margin-top:22px">
+    <figcaption class="panel-heading"><h2>04 <span>Two timelines</span></h2><a href="/narrative-space/memento/timelines.webp">Open ↗</a></figcaption>
+    <img src="/narrative-space/memento/timelines.webp" width="1640" height="1060" style="display:block;width:100%;height:auto" loading="lazy" alt="Timeline diagram comparing story chronology with all twenty event frames in film playback order">
+  </figure>
+</main>
+</body>
+</html>
